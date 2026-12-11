@@ -165,10 +165,22 @@ describe("links of the owning module", () => {
 });
 
 describe("the module", () => {
-  it("has the inbox route and its menu entry, without a permission", () => {
+  it("has the inbox and the delegations without a permission, and the flows with the one of the backend", () => {
     const module = approvalsModule();
-    expect(module.routes?.map((route) => route.path)).toEqual(["/approvals"]);
-    expect(module.menu?.map((entry) => entry.label)).toEqual(["approvals.menu.inbox"]);
-    expect(module.routes?.[0]).not.toHaveProperty("permission");
+    expect(module.routes?.map((route) => route.path)).toEqual([
+      "/approvals",
+      "/approvals/delegations",
+      "/approvals/flows",
+    ]);
+    expect(module.routes?.map((route) => (route as { permission?: string }).permission)).toEqual([
+      undefined,
+      undefined,
+      "Approvals.Flows.Read",
+    ]);
+    expect(module.menu?.map((entry) => entry.label)).toEqual([
+      "approvals.menu.inbox",
+      "approvals.menu.delegations",
+      "approvals.menu.flows",
+    ]);
   });
 });

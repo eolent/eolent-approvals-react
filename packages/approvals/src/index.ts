@@ -8,6 +8,8 @@ export type {
   ApprovalsPaths,
 } from "./api.ts";
 export { ApprovalsClientProvider, MissingClientError, useClient } from "./client.tsx";
+export { DelegationsPage, delegationState, manageDelegations, parseFlows } from "./delegations.tsx";
+export { FlowsPage, readFlows } from "./flows.tsx";
 export { DecisionDialog, MyApprovalsPage, PersonId, SubjectTitle, safeHref } from "./inbox.tsx";
 export { ApprovalPanel } from "./panel.tsx";
 export type { ApprovalSubject } from "./panel.tsx";
@@ -15,6 +17,9 @@ export { approvalsMessages } from "./messages.ts";
 export { approvalsModule } from "./module.ts";
 export type {
   DecisionResponse,
+  DelegationResponse,
+  FlowResponse,
+  FlowStepResponse,
   InboxItemResponse,
   RequestResponse,
   StepResponse,

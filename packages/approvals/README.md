@@ -52,6 +52,15 @@ The module does not render a page of its own. An Eolent application's web projec
 - `useClient` (function): The client of the nearest provider.
 - `ApprovalPanel` (function): The approvals of one record for a page of another module: the requests of the subject (`GET /api/v1/approvals/requests` filtered by `subject.module`, `subject.entityType` and `subject.entityId`, newest first), each with its state, steps (state, approvers, deadline), decisions with comments, and a Withdraw button (with a question first) for the requester while it is pending. Props: `subject`, `currentUserId` (shows Withdraw to the requester only; without it the backend refuses anyone else), `onChanged`, `level`. It has no submit button: starting a request is the owning module's job.
 - `ApprovalSubject` (type): The record a panel is about: `module`, `entityType`, `entityId`.
+- `DelegationsPage` (function): The delegations: list, create and remove (`GET`, `POST` and `DELETE /api/v1/approvals/delegations`). A person delegates to another person for a date range, optionally for named flows; with `Approvals.Delegations.Manage` they may also name another delegator. Route `/approvals/delegations`, no permission (everyone manages their own).
+- `delegationState` (function): Where a delegation stands on a day (`YYYY-MM-DD`): `upcoming`, `active` (both ends included) or `ended`.
+- `parseFlows` (function): The flow names of a text field (separated by commas or line breaks, trimmed, without repeats); none is `null`, meaning every flow.
+- `manageDelegations` (value): The permission `Approvals.Delegations.Manage`, for managing other people's delegations.
+- `FlowsPage` (function): The flows the application declared, read only (`GET /api/v1/approvals/flows`): version, steps, rule, roles, the settings that name users, deadline in working days with its calendar, skip condition and escalation. Route `/approvals/flows`, permission `Approvals.Flows.Read`.
+- `readFlows` (value): The permission `Approvals.Flows.Read` of the flows page.
+- `DelegationResponse` (type): A delegation as the API shows it.
+- `FlowResponse` (type): A flow with its steps, as the flows page shows it.
+- `FlowStepResponse` (type): One step of a flow.
 - `MyApprovalsPage` (function): **My approvals**: the steps that wait for the signed-in person (`GET /api/v1/approvals/inbox`) with a Decide button per step. Route `/approvals`, no permission: deciding is not a permission, the inbox holds only the person's own steps.
 - `DecisionDialog` (function): The decision dialog of one inbox step (open while `item` is given): approve, or reject with a required comment (up to 2000 characters), `POST .../actions/decide` with the step index. The problem of a refusal (own request, agent, step changed, already decided, not pending) is shown by its title; `onChanged` runs after a decision and when the screen was out of date.
 - `SubjectTitle` (function): The title of the approved record, a link when the owning module gave one (see `safeHref`).

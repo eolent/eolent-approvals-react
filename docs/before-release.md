@@ -14,3 +14,5 @@
 ## The kit
 
 The screens are built on kit versions that are already on npm (`0.2.0-alpha.8`). Nothing in this repository is packed from another checkout of eolent-react, so there is no temporary kit feed to switch off. (The nightly `kit-main.yml` checks against the kit's main branch on purpose; it publishes nothing.)
+
+Tracked in issue #5.
