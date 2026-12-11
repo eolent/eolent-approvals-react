@@ -10,7 +10,19 @@ const modules = [
     name: "approvals",
     messages: approvalsMessages,
     labels: 1,
-    dynamic: ["menu.inbox"],
+    dynamic: [
+      "menu.inbox",
+      ...["pending", "approved", "rejected", "withdrawn", "cancelled"].map(
+        (state) => `requestState.${state}`,
+      ),
+      ...["waiting", "current", "approved", "rejected", "skipped", "cancelled"].map(
+        (state) => `stepState.${state}`,
+      ),
+      "rule.any",
+      "rule.all",
+      "outcome.approve",
+      "outcome.reject",
+    ],
   },
 ] as const;
 
