@@ -8,5 +8,13 @@ export type {
   ApprovalsPaths,
 } from "./api.ts";
 export { ApprovalsClientProvider, MissingClientError, useClient } from "./client.tsx";
+export { DecisionDialog, MyApprovalsPage, PersonId, SubjectTitle, safeHref } from "./inbox.tsx";
 export { approvalsMessages } from "./messages.ts";
 export { approvalsModule } from "./module.ts";
+export type {
+  DecisionResponse,
+  InboxItemResponse,
+  RequestResponse,
+  StepResponse,
+  SubjectResponse,
+} from "./types.ts";

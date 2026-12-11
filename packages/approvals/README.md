@@ -50,6 +50,16 @@ The module does not render a page of its own. An Eolent application's web projec
 - `ApprovalsClientProvider` (function): Gives the screens of the module the client of the backend.
 - `MissingClientError` (class): Thrown when a screen is used without its `ApprovalsClientProvider`.
 - `useClient` (function): The client of the nearest provider.
+- `MyApprovalsPage` (function): **My approvals**: the steps that wait for the signed-in person (`GET /api/v1/approvals/inbox`) with a Decide button per step. Route `/approvals`, no permission: deciding is not a permission, the inbox holds only the person's own steps.
+- `DecisionDialog` (function): The decision dialog of one inbox step (open while `item` is given): approve, or reject with a required comment (up to 2000 characters), `POST .../actions/decide` with the step index. The problem of a refusal (own request, agent, step changed, already decided, not pending) is shown by its title; `onChanged` runs after a decision and when the screen was out of date.
+- `SubjectTitle` (function): The title of the approved record, a link when the owning module gave one (see `safeHref`).
+- `PersonId` (function): A person as the API names them, by id only: the first eight characters with the whole id as the title.
+- `safeHref` (function): A link of the owning module as a safe `href`: a path of the application or an `http(s)` address, else undefined.
+- `RequestResponse` (type): An approval request as the API shows it, with its steps and decisions.
+- `StepResponse` (type): One step of a request.
+- `DecisionResponse` (type): One decision of a request.
+- `SubjectResponse` (type): The record being approved: module, entity type, id, title and link.
+- `InboxItemResponse` (type): A step that waits for the signed-in person.
 - `approvalsMessages` (value): The texts of the screens, English and Czech; every key starts with `approvals.`.
 - `approvalsModule` (function): The frontend module for the registry of the shell: routes, menu entries and permissions.
 

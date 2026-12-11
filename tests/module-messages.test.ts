@@ -9,8 +9,8 @@ const modules = [
   {
     name: "approvals",
     messages: approvalsMessages,
-    labels: 0,
-    dynamic: ["module"],
+    labels: 1,
+    dynamic: ["menu.inbox"],
   },
 ] as const;
 
@@ -38,7 +38,7 @@ describe.each(modules)(
       const used = [...code.matchAll(new RegExp(`"(${name}\\.[A-Za-z.]+)"`, "g"))].map(
         (match) => match[1] ?? "",
       );
-      expect(used.length).toBeGreaterThanOrEqual(0);
+      expect(used.length).toBeGreaterThan(10);
       expect(used.filter((key) => !en.includes(key))).toEqual([]);
       const labels = [
         ...readFileSync(join(folder, "module.ts"), "utf8").matchAll(/label: "([A-Za-z.]+)"/g),
