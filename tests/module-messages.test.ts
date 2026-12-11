@@ -9,9 +9,10 @@ const modules = [
   {
     name: "approvals",
     messages: approvalsMessages,
-    labels: 1,
+    labels: 3,
     dynamic: [
       "menu.inbox",
+      ...["upcoming", "active", "ended"].map((state) => `delegations.state.${state}`),
       ...["pending", "approved", "rejected", "withdrawn", "cancelled"].map(
         (state) => `requestState.${state}`,
       ),
