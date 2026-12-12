@@ -65,9 +65,15 @@ function PurchaseList(): ReactNode {
   const [busy, setBusy] = useState(false);
 
   const load = useCallback(() => {
-    call<Purchase[]>(person.token, "GET", "/demo/purchase-requests").then(setItems, (error: unknown) => {
-      setProblem(problemOf(error));
-    });
+    call<Purchase[]>(person.token, "GET", "/demo/purchase-requests").then(
+      (loaded) => {
+        setItems(loaded);
+        setProblem(undefined);
+      },
+      (error: unknown) => {
+        setProblem(problemOf(error));
+      },
+    );
   }, [person.token]);
   useEffect(load, [load]);
 
@@ -166,6 +172,7 @@ function PurchaseRecord(props: { readonly id: string }): ReactNode {
     call<Purchase[]>(person.token, "GET", "/demo/purchase-requests").then(
       (items) => {
         setItem(items.find((candidate) => candidate.id === id) ?? null);
+        setProblem(undefined);
       },
       (error: unknown) => {
         setProblem(problemOf(error));

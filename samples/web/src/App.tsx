@@ -133,6 +133,9 @@ export function App(): ReactNode {
   const signIn = useCallback(async (name: string, token: string): Promise<void> => {
     try {
       const person: Person = { name, id: subjectOf(token), token };
+      if (person.id === "") {
+        throw new Error("The token has no subject.");
+      }
       const session = createStaticAuthSession(token, { subject: person.id, name });
       // The same options for every client of the application: the origin of this page (the dev server proxies to the sample) and the person's token.
       const options = { baseUrl: window.location.origin, getToken: () => session.getToken() };
