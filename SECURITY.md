@@ -2,7 +2,7 @@
 
 ## Supported versions
 
-The packages of this repository are alpha (`0.1.0-alpha.N`). Only the latest alpha is supported, and an alpha may break between versions.
+The packages of this repository are alpha (prerelease versions, `-alpha.N`). Only the latest alpha is supported, and an alpha may break between versions.
 
 ## Reporting a vulnerability
 
