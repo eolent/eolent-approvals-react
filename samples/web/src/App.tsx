@@ -150,8 +150,13 @@ export function App(): ReactNode {
   useEffect(() => {
     const saved = window.sessionStorage.getItem(tokenKey);
     if (saved !== null) {
-      const { name, token } = JSON.parse(saved) as { name: string; token: string };
-      void signIn(name, token);
+      try {
+        const { name, token } = JSON.parse(saved) as { name: string; token: string };
+        void signIn(name, token);
+      } catch {
+        // A value of an older format: the picker asks again.
+        window.sessionStorage.removeItem(tokenKey);
+      }
     }
   }, [signIn]);
 

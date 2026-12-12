@@ -149,16 +149,23 @@ function PurchaseList(): ReactNode {
   );
 }
 
+/** The page of the route: the record is its own component with the id as its key, so moving to another request starts it afresh. */
 function PurchasePage(): ReactNode {
+  const { id } = useRouteParams();
+  return id === undefined ? null : <PurchaseRecord key={id} id={id} />;
+}
+
+function PurchaseRecord(props: { readonly id: string }): ReactNode {
+  const { id } = props;
   const t = useT();
   const person = usePerson();
-  const { id } = useRouteParams();
-  const [item, setItem] = useState<Purchase | undefined>();
+  // `null` is a request the sample does not know (it keeps them in memory: a restart loses them).
+  const [item, setItem] = useState<Purchase | null | undefined>();
   const [problem, setProblem] = useState<Problem | undefined>();
   const load = useCallback(() => {
     call<Purchase[]>(person.token, "GET", "/demo/purchase-requests").then(
       (items) => {
-        setItem(items.find((candidate) => candidate.id === id));
+        setItem(items.find((candidate) => candidate.id === id) ?? null);
       },
       (error: unknown) => {
         setProblem(problemOf(error));
@@ -167,18 +174,21 @@ function PurchasePage(): ReactNode {
   }, [person.token, id]);
   useEffect(load, [load]);
 
-  if (id === undefined) {
-    return null;
-  }
   return (
     <div className="flex flex-col gap-4">
       {problem === undefined ? null : <ProblemAlert problem={problem} />}
       <Card>
         <CardHeader>
-          <CardTitle>{item?.title ?? t("purchases.loading")}</CardTitle>
+          <CardTitle>
+            {item === undefined
+              ? t("purchases.loading")
+              : item === null
+                ? t("purchases.notFound")
+                : item.title}
+          </CardTitle>
         </CardHeader>
         <CardContent className="flex items-center gap-3">
-          {item === undefined ? null : (
+          {item === undefined || item === null ? null : (
             <>
               <span>{item.amount} EUR</span>
               <StatusBadge status={item.status} />
@@ -205,6 +215,7 @@ export const purchasesMessages: Record<string, Record<string, string>> = {
     "purchases.submit": "Submit for approval",
     "purchases.list": "Purchase requests",
     "purchases.loading": "Loading…",
+    "purchases.notFound": "Not found: the sample forgets its requests when it restarts",
   },
   cs: {
     "purchases.menu": "Žádosti o nákup",
@@ -214,6 +225,7 @@ export const purchasesMessages: Record<string, Record<string, string>> = {
     "purchases.submit": "Odeslat ke schválení",
     "purchases.list": "Žádosti o nákup",
     "purchases.loading": "Načítá se…",
+    "purchases.notFound": "Nenalezeno: ukázka zapomíná žádosti při restartu",
   },
 };
 
