@@ -15,6 +15,7 @@ import {
   Link,
   Page,
   Spinner,
+  Stack,
   Table,
   TableBody,
   TableCell,
@@ -229,55 +230,58 @@ function DecisionForm(props: {
         event.preventDefault();
       }}
     >
-      <Text as="div" weight="semibold">
-        <SubjectTitle title={item.subject.title} link={item.subject.link} />
-      </Text>
-      <DetailList columns={2}>
-        <Detail label={t("approvals.field.flow")}>{item.flow}</Detail>
-        <Detail label={t("approvals.field.step")}>{item.stepName}</Detail>
-      </DetailList>
-      <FormField
-        htmlFor="decision-comment"
-        label={t("approvals.field.comment")}
-        help={t("approvals.decision.commentHelp")}
-        error={missing ? t("approvals.decision.commentRequired") : undefined}
-      >
-        <Textarea
-          id="decision-comment"
-          value={comment}
-          maxLength={maxComment}
-          disabled={change.pending}
-          aria-invalid={missing}
-          aria-describedby={missing ? "decision-comment-error" : "decision-comment-help"}
-          onChange={(event) => {
-            setComment(event.target.value);
-            setMissing(false);
-          }}
-        />
-      </FormField>
-      {change.problem === undefined ? null : <ProblemAlert problem={change.problem} />}
-      <DialogFooter>
-        <Button variant="outline" disabled={change.pending} onClick={props.onClose}>
-          {t("approvals.cancel")}
-        </Button>
-        <Button
-          variant="destructive"
-          disabled={change.pending}
-          onClick={() => {
-            decide("reject");
-          }}
+      {/* The gap is the `xl` step (24px) on purpose: the footer of a dialog is sticky inside this form and the form ends where the footer's negative bottom margin ends, so a smaller gap lets the footer cover the help or the error of the field above it. */}
+      <Stack gap="xl">
+        <Text as="div" weight="semibold">
+          <SubjectTitle title={item.subject.title} link={item.subject.link} />
+        </Text>
+        <DetailList columns={2}>
+          <Detail label={t("approvals.field.flow")}>{item.flow}</Detail>
+          <Detail label={t("approvals.field.step")}>{item.stepName}</Detail>
+        </DetailList>
+        <FormField
+          htmlFor="decision-comment"
+          label={t("approvals.field.comment")}
+          help={t("approvals.decision.commentHelp")}
+          error={missing ? t("approvals.decision.commentRequired") : undefined}
         >
-          {t("approvals.decision.reject")}
-        </Button>
-        <Button
-          disabled={change.pending}
-          onClick={() => {
-            decide("approve");
-          }}
-        >
-          {t("approvals.decision.approve")}
-        </Button>
-      </DialogFooter>
+          <Textarea
+            id="decision-comment"
+            value={comment}
+            maxLength={maxComment}
+            disabled={change.pending}
+            aria-invalid={missing}
+            aria-describedby={missing ? "decision-comment-error" : "decision-comment-help"}
+            onChange={(event) => {
+              setComment(event.target.value);
+              setMissing(false);
+            }}
+          />
+        </FormField>
+        {change.problem === undefined ? null : <ProblemAlert problem={change.problem} />}
+        <DialogFooter>
+          <Button variant="outline" disabled={change.pending} onClick={props.onClose}>
+            {t("approvals.cancel")}
+          </Button>
+          <Button
+            variant="destructive"
+            disabled={change.pending}
+            onClick={() => {
+              decide("reject");
+            }}
+          >
+            {t("approvals.decision.reject")}
+          </Button>
+          <Button
+            disabled={change.pending}
+            onClick={() => {
+              decide("approve");
+            }}
+          >
+            {t("approvals.decision.approve")}
+          </Button>
+        </DialogFooter>
+      </Stack>
     </form>
   );
 }
