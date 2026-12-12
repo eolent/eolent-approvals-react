@@ -1,0 +1,8 @@
+@import "@eolent/ui/styles.css";
+@source "../../../packages/approvals/src";
+@source "../node_modules/@eolent/shell/dist";
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+}
