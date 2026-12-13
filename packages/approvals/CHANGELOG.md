@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+## 0.2.0-alpha.9
+
+The first release: the screens of the Approvals add-on for the Eolent kit, at the version of the kit and of the .NET module (hub ADR 0024). Built on the kit `0.2.0-alpha.9`; the peer range `>=0.2.0-alpha.6 <0.3.0` is unchanged.
+
 ### Added
 
 - The package skeleton: `createApprovalsClient` (typed from the golden OpenAPI description of eolent-approvals-dotnet), `ApprovalsClientProvider`, `approvalsModule` and `approvalsMessages` (English and Czech). The screens follow in later changes.

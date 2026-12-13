@@ -4,6 +4,7 @@
 
 ## One-time setup (the maintainer)
 
+0. Make the repository public (the add-on is open source, plan decision APQ1) and create the ruleset of the `main` branch: `gh api -X POST repos/eolent/eolent-approvals-react/rulesets --input docs/main-protection.ruleset.json`.
 1. npmjs.com, `@eolent/approvals`, Settings, Trusted Publisher: GitHub Actions, organisation `eolent`, repository `eolent-approvals-react`, workflow `release.yml`, environment `release`.
 2. GitHub, repository settings: the environment `release` with the maintainer as required reviewer, and the repository variable `PUBLISH_ENABLED` set to `true`.
 3. ReviewBot: register the repository in the gate of the project.
@@ -12,7 +13,7 @@
 
 One version for all of Eolent (hub ADR 0024): the module is released with every kit release, with the kit's version, even when nothing in it changed, and its .NET and React implementations release together. A fix between two kit releases takes the kit's version with one more number (`0.2.0-alpha.9.1`), which sorts after it and before the next kit release.
 
-1. Release the .NET module of the same version first (eolent-approvals-dotnet), so the golden description is final. Before that, read [`before-release.md`](before-release.md): the repository is private and has things to switch at the release.
+1. Release the .NET module of the same version first (eolent-approvals-dotnet), so the golden description is final.
 2. In a pull request: the `version` in `packages/approvals/package.json`, the `Unreleased` entries of `packages/approvals/CHANGELOG.md` moved into a section of the version, the copy of the description (`pnpm api:refresh` from the .NET release, `pnpm api:generate`), the kit's devDependencies and peer range if the kit moved. All checks green.
 3. Tag the merge commit with `v` and the version (`vX.Y.Z-alpha.N`, or `vX.Y.Z-alpha.N.M` for a fix) once CI is green on it, and push the tag. The tag must equal the version, or the workflow stops.
 4. Approve the `release` environment.
