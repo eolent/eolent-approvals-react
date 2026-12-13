@@ -4,6 +4,7 @@
 
 ## One-time setup (the maintainer)
 
+0. Make the repository public (the add-on is open source, plan decision APQ1) and create the ruleset of the `main` branch: `gh api -X POST repos/eolent/eolent-approvals-react/rulesets --input docs/main-protection.ruleset.json` (done for 0.2.0-alpha.9).
 1. npmjs.com, `@eolent/approvals`, Settings, Trusted Publisher: GitHub Actions, organisation `eolent`, repository `eolent-approvals-react`, workflow `release.yml`, environment `release`.
 2. GitHub, repository settings: the environment `release` with the maintainer as required reviewer, and the repository variable `PUBLISH_ENABLED` set to `true`.
 3. ReviewBot: register the repository in the gate of the project.

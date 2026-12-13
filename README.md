@@ -4,7 +4,7 @@ The React implementation of the **Approvals** add-on module of [Eolent](https://
 
 It is an add-on, not part of the kit (hub ADR 0013): it is built on the kit's published packages (`@eolent/api-client`, `@eolent/core`, `@eolent/shell`, `@eolent/ui` from [eolent-react](https://github.com/eolent/eolent-react)), which it takes as peer dependencies, and it is released together with the .NET module, [eolent-approvals-dotnet](https://github.com/eolent/eolent-approvals-dotnet), with the same version. Its API types are generated from that repository's golden OpenAPI description.
 
-**Status: alpha.** Version `0.2.0-alpha.9`, released with the Eolent kit and the .NET module of the same version (hub ADR 0024). Alpha means the API may still change; see the [changelog](packages/approvals/CHANGELOG.md).
+**Status: alpha.** Version `0.2.0-alpha.9`, released together with the Eolent kit and the .NET module of the same version (hub ADR 0024). Alpha means the API may still change; see the [changelog](packages/approvals/CHANGELOG.md).
 
 | Version of `@eolent/approvals` | Kit (`@eolent/*`)        | Backend (`Eolent.Approvals`) |
 | ------------------------------ | ------------------------ | ---------------------------- |
