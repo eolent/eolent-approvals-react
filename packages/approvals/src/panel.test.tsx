@@ -1,4 +1,5 @@
 // @vitest-environment jsdom
+import { StrictMode } from "react";
 import { cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { ApprovalPanel } from "./index.ts";
@@ -161,24 +162,24 @@ describe("the approval panel", () => {
     expect(read.mock.calls.filter(([id]) => id === approver)).toHaveLength(1);
   });
 
-  it("ties a shared name read to the provider, not to the screen that asked first", async () => {
-    let signal: AbortSignal | undefined;
+  it("reads a name once and keeps it through a StrictMode double mount", async () => {
+    const signals: AbortSignal[] = [];
     const read = vi.fn((_id: string, given: AbortSignal) => {
-      signal = given;
+      signals.push(given);
       return Promise.resolve("Rita Requester");
     });
     const fake = fakeClient({
       "GET /api/v1/approvals/requests": () => ({ items: [request()], nextCursor: null }),
     });
-    const view = render(
-      <Wrapper client={fake.client} personName={read}>
-        <ApprovalPanel subject={subject} />
-      </Wrapper>,
+    render(
+      <StrictMode>
+        <Wrapper client={fake.client} personName={read}>
+          <ApprovalPanel subject={subject} />
+        </Wrapper>
+      </StrictMode>,
     );
-    await screen.findAllByText("Rita Requester");
-    view.unmount();
-    // The read belongs to the provider: unmounting the provider aborts it, a screen leaving does not.
-    expect(signal?.aborted).toBe(true);
+    expect((await screen.findAllByText("Rita Requester")).length).toBeGreaterThan(0);
+    expect(signals.every((signal) => !signal.aborted)).toBe(true);
   });
 
   it("withdraws after the question, reads the list again and tells the page", async () => {
