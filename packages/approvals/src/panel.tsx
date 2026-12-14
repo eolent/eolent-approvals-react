@@ -27,7 +27,7 @@ import {
   Text,
 } from "@eolent/ui";
 import type { BadgeProps } from "@eolent/ui";
-import { useClient } from "./client.tsx";
+import { useClient, useCurrentUserId } from "./client.tsx";
 import { useDateTime } from "./format.ts";
 import { PersonId } from "./inbox.tsx";
 import { staleCodes } from "./types.ts";
@@ -72,7 +72,7 @@ function useWord(): (group: string, known: readonly string[], value: string) => 
  * The approvals of one record, for a page of another module (a purchase request, a leave request): the requests of the subject, newest first (`GET /api/v1/approvals/requests` filtered by the subject),
  * each with its state, the steps with their state, approvers and deadline, the decisions with their comments, and a Withdraw button for the requester while the request is pending.
  *
- * `currentUserId` is the id of the signed-in person (the host knows it from its sign-in; the kit's access has none): the button is shown to that person only. Without it the button is shown on every
+ * `currentUserId` is the id of the signed-in person (the host knows it from its sign-in; the kit's access has none; give it once to `ApprovalsClientProvider` or here): the button is shown to that person only. Without it the button is shown on every
  * pending request and the backend refuses a person who is not the requester, showing the problem. Starting a request is the owning module's job (its own button and permission, through the Approvals
  * contract on the backend), so the panel has no submit button. `onChanged` runs after a request was withdrawn, so the record page can read its own state again.
  */
@@ -85,6 +85,8 @@ export function ApprovalPanel(props: {
 }): ReactNode {
   const t = useT();
   const client = useClient();
+  const providedUserId = useCurrentUserId();
+  const currentUserId = props.currentUserId ?? providedUserId;
   const { module, entityType, entityId } = props.subject;
   const list = useList(
     (cursor, signal) =>
@@ -111,7 +113,7 @@ export function ApprovalPanel(props: {
           request={request}
           canWithdraw={
             request.state === "pending" &&
-            (props.currentUserId === undefined || props.currentUserId === request.requestedBy)
+            (currentUserId === undefined || currentUserId === request.requestedBy)
           }
           onWithdraw={() => {
             setWithdrawing(request);

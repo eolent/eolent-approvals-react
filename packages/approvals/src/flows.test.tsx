@@ -51,12 +51,21 @@ describe("the flows page", () => {
     expect(steps.getByText("Every approver")).toBeTruthy();
     expect(steps.getByText("Manager", { selector: "span" })).toBeTruthy();
     expect(steps.getByText("Purchasing.BudgetOwners")).toBeTruthy();
-    expect(steps.getByText("2 working days (workingDays:CZ)")).toBeTruthy();
+    expect(steps.getByText("2 working days (Czech public holidays)")).toBeTruthy();
     expect(steps.getByText("None")).toBeTruthy();
     expect(steps.getByText("Can be skipped")).toBeTruthy();
     expect(steps.getByText("Escalates")).toBeTruthy();
     // Read only: nothing to press.
     expect(screen.queryByRole("button")).toBeNull();
+  });
+
+  it("shows a calendar a newer backend added as it is", async () => {
+    const newer = {
+      ...flow,
+      steps: [{ ...flow.steps[0], calendar: "workingDays:DE" }],
+    };
+    mount({ "GET /api/v1/approvals/flows": () => ({ items: [newer] }) });
+    expect(await screen.findByText("2 working days (workingDays:DE)")).toBeTruthy();
   });
 
   it("says so when the application declares no flow", async () => {
@@ -75,6 +84,6 @@ describe("the flows page", () => {
 
   it("is in Czech when the culture is Czech", async () => {
     mount({ "GET /api/v1/approvals/flows": () => ({ items: [flow] }) }, "cs");
-    expect(await screen.findByText("2 pracovní dny (workingDays:CZ)")).toBeTruthy();
+    expect(await screen.findByText("2 pracovní dny (české státní svátky)")).toBeTruthy();
   });
 });
