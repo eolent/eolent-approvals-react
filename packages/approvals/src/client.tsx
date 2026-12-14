@@ -1,4 +1,4 @@
-import { createContext, use, useCallback, useMemo } from "react";
+import { createContext, use, useCallback, useEffect, useMemo } from "react";
 import type { ReactNode } from "react";
 import { useNamesById } from "@eolent/shell/data";
 import type { ApprovalsClient } from "./api.ts";
@@ -35,23 +35,30 @@ export function ApprovalsClientProvider(props: {
   readonly children?: ReactNode;
 }): ReactNode {
   const { client, personName, currentUserId } = props;
+  // One read per id for every screen, not one per place the id appears. The read belongs to the provider, not to the screen that asked first: its signal is aborted when the provider goes away,
+  // so a screen that unmounts never makes the read fail for the others. A failed read stays failed (the short id is shown) instead of asking the host's directory again on every mount.
+  const lifetime = useMemo(() => new AbortController(), [personName]);
+  useEffect(
+    () => () => {
+      lifetime.abort();
+    },
+    [lifetime],
+  );
   const value = useMemo<Wiring>(() => {
-    // One read per id for every screen, not one per place the id appears.
     const known = new Map<string, Promise<string>>();
     const cached: PersonNameReader | undefined =
       personName === undefined
         ? undefined
-        : (id, signal) => {
+        : (id) => {
             let pending = known.get(id);
             if (pending === undefined) {
-              pending = personName(id, signal);
+              pending = personName(id, lifetime.signal);
               known.set(id, pending);
-              pending.catch(() => known.delete(id));
             }
             return pending;
           };
     return { client, personName: cached, currentUserId };
-  }, [client, personName, currentUserId]);
+  }, [client, personName, currentUserId, lifetime]);
   return <ClientContext value={value}>{props.children}</ClientContext>;
 }
 
@@ -73,13 +80,18 @@ export function useCurrentUserId(): string | undefined {
   return useWiring().currentUserId;
 }
 
-/** The text that stands for a person: their name when the host gave a `personName` reader and it answered, the short id otherwise. */
-export function usePersonLabel(id: string): string {
+/** How a person is written: the name when the host's `personName` reader answered, the short id otherwise (`named` tells which, so a name that equals the short id is still a name). */
+export function usePersonLabel(id: string): { readonly label: string; readonly named: boolean } {
   const { personName } = useWiring();
   const read = useCallback<PersonNameReader>(
     (who, signal) => (personName === undefined ? Promise.resolve(shortId(who)) : personName(who, signal)),
     [personName],
   );
   const name = useNamesById([id], read);
-  return personName === undefined ? shortId(id) : name(id);
+  if (personName === undefined) {
+    return { label: shortId(id), named: false };
+  }
+  // `useNamesById` answers the id itself until the name arrived and when it could not be read.
+  const found = name(id);
+  return found === id ? { label: shortId(id), named: false } : { label: found, named: true };
 }

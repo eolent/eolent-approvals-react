@@ -161,6 +161,26 @@ describe("the approval panel", () => {
     expect(read.mock.calls.filter(([id]) => id === approver)).toHaveLength(1);
   });
 
+  it("ties a shared name read to the provider, not to the screen that asked first", async () => {
+    let signal: AbortSignal | undefined;
+    const read = vi.fn((_id: string, given: AbortSignal) => {
+      signal = given;
+      return Promise.resolve("Rita Requester");
+    });
+    const fake = fakeClient({
+      "GET /api/v1/approvals/requests": () => ({ items: [request()], nextCursor: null }),
+    });
+    const view = render(
+      <Wrapper client={fake.client} personName={read}>
+        <ApprovalPanel subject={subject} />
+      </Wrapper>,
+    );
+    await screen.findAllByText("Rita Requester");
+    view.unmount();
+    // The read belongs to the provider: unmounting the provider aborts it, a screen leaving does not.
+    expect(signal?.aborted).toBe(true);
+  });
+
   it("withdraws after the question, reads the list again and tells the page", async () => {
     const onChanged = vi.fn();
     let withdrawn = false;

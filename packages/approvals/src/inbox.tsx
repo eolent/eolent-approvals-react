@@ -26,7 +26,7 @@ import {
   Textarea,
 } from "@eolent/ui";
 import { useClient, usePersonLabel } from "./client.tsx";
-import { shortId, useDateTime } from "./format.ts";
+import { useDateTime } from "./format.ts";
 import { staleCodes } from "./types.ts";
 import type { DecideBody, InboxItemResponse, Outcome } from "./types.ts";
 
@@ -55,8 +55,7 @@ export function SubjectTitle(props: {
  * when it cannot be); without one the short id, in a monospace face, with the whole id as the title.
  */
 export function PersonId(props: { readonly id: string }): ReactNode {
-  const label = usePersonLabel(props.id);
-  const named = label !== shortId(props.id);
+  const { label, named } = usePersonLabel(props.id);
   return (
     <Text as="span" mono={!named} title={props.id}>
       {label}
@@ -67,7 +66,9 @@ export function PersonId(props: { readonly id: string }): ReactNode {
 function OnBehalfBadge(props: { readonly id: string }): ReactNode {
   const t = useT();
   return (
-    <Badge variant="secondary">{t("approvals.inbox.onBehalfOf", { person: usePersonLabel(props.id) })}</Badge>
+    <Badge variant="secondary">
+      {t("approvals.inbox.onBehalfOf", { person: usePersonLabel(props.id).label })}
+    </Badge>
   );
 }
 

@@ -59,6 +59,15 @@ describe("the flows page", () => {
     expect(screen.queryByRole("button")).toBeNull();
   });
 
+  it("shows a calendar a newer backend added as it is", async () => {
+    const newer = {
+      ...flow,
+      steps: [{ ...flow.steps[0], calendar: "workingDays:DE" }],
+    };
+    mount({ "GET /api/v1/approvals/flows": () => ({ items: [newer] }) });
+    expect(await screen.findByText("2 working days (workingDays:DE)")).toBeTruthy();
+  });
+
   it("says so when the application declares no flow", async () => {
     mount({ "GET /api/v1/approvals/flows": () => ({ items: [] }) });
     expect(await screen.findByText("The application declares no approval flow.")).toBeTruthy();
