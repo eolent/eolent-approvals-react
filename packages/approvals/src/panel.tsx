@@ -177,7 +177,7 @@ function RequestCard(props: {
       </CardHeader>
       <CardContent>
         <Stack gap="md">
-          <DetailList columns={3} size="sm">
+          <DetailList columns={{ sm: 3 }} size="sm">
             <Detail label={t("approvals.field.requestedAt")}>{dateTime(request.createdAt)}</Detail>
             <Detail label={t("approvals.field.requestedBy")}>
               <PersonId id={request.requestedBy} />

@@ -4,6 +4,7 @@
 
 ### Changed
 
+- The panel's request details (requested, requested by, decided) stand in one column on a phone and in three from the small breakpoint up, so a person's name is no longer broken in the middle of a word on a narrow screen.
 - Approve, Reject and Withdraw send an `Idempotency-Key` (the backend takes it on decide and withdraw), so a double click or a retry after a lost answer is one decision, not a `409`. The same key is kept for retries of the same decision and renewed when the decision changes. The golden OpenAPI copy and the generated types are refreshed from eolent-approvals-dotnet.
 
 ### Added
