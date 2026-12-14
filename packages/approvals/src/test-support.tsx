@@ -6,6 +6,7 @@ import { beforeAll } from "vitest";
 import type { ReactNode } from "react";
 import type { ApprovalsClient } from "./api.ts";
 import { ApprovalsClientProvider, approvalsMessages } from "./index.ts";
+import type { PersonNameReader } from "./index.ts";
 
 /** jsdom has no `showModal` and `close` on a dialog: the stubs set the `open` attribute like a browser and fire the close event. */
 export function stubDialogs(): void {
@@ -70,6 +71,8 @@ export function Wrapper(props: {
   readonly client: ApprovalsClient;
   readonly permissions?: readonly string[];
   readonly culture?: string;
+  readonly personName?: PersonNameReader;
+  readonly currentUserId?: string;
   readonly children: ReactNode;
 }): ReactNode {
   const culture = props.culture ?? "en";
@@ -84,7 +87,13 @@ export function Wrapper(props: {
         access={createAccess({ tenantId: "t", permissions: props.permissions ?? [], features: {} })}
       >
         <ToastProvider>
-          <ApprovalsClientProvider client={props.client}>{props.children}</ApprovalsClientProvider>
+          <ApprovalsClientProvider
+            client={props.client}
+            personName={props.personName}
+            currentUserId={props.currentUserId}
+          >
+            {props.children}
+          </ApprovalsClientProvider>
         </ToastProvider>
       </AccessProvider>
     </I18nProvider>

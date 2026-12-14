@@ -98,6 +98,8 @@ function FlowCard(props: { readonly flow: FlowResponse }): ReactNode {
 function StepRow(props: { readonly step: FlowStepResponse }): ReactNode {
   const t = useT();
   const { step } = props;
+  const calendarText = (calendar: string): string =>
+    calendars.includes(calendar) ? t(`approvals.calendar.${calendar}`) : calendar;
   return (
     <TableRow>
       <TableCell>{step.name}</TableCell>
@@ -117,7 +119,10 @@ function StepRow(props: { readonly step: FlowStepResponse }): ReactNode {
       <TableCell>
         {step.deadlineWorkingDays === null
           ? t("approvals.flows.noDeadline")
-          : t("approvals.flows.workingDays", { count: step.deadlineWorkingDays, calendar: step.calendar })}
+          : t("approvals.flows.workingDays", {
+              count: step.deadlineWorkingDays,
+              calendar: calendarText(step.calendar),
+            })}
       </TableCell>
       <TableCell>
         <Inline gap="sm" wrap>
@@ -130,6 +135,9 @@ function StepRow(props: { readonly step: FlowStepResponse }): ReactNode {
     </TableRow>
   );
 }
+
+/** The calendars of spec/jobs.md section 6; another value (a newer backend) is shown as it is. */
+const calendars: readonly string[] = ["workingDays", "workingDays:CZ", "workingDays:US"];
 
 function Names(props: { readonly names: readonly string[]; readonly mono?: boolean }): ReactNode {
   return props.names.length === 0 ? (

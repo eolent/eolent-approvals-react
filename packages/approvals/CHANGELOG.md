@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+### Added
+
+- `ApprovalsClientProvider` takes two optional values only the host knows: `personName`, a reader of a person's display name by id (people are shown by name in the panel, My approvals and the delegations, each id read once; without it the short id as before), and `currentUserId`, the signed-in person (so Withdraw is set once, not on every `ApprovalPanel`; the panel's own prop still wins). New type `PersonNameReader`.
+- The flows page writes the calendar of a deadline in words (`approvals.calendar.*`: Monday to Friday, Czech or US public holidays) and shows a calendar a newer backend added as it is.
+
 ## 0.2.0-alpha.9
 
 The first release: the screens of the Approvals add-on for the Eolent kit, at the version of the kit and of the .NET module (hub ADR 0024). Built on the kit `0.2.0-alpha.9`; the peer range `>=0.2.0-alpha.6 <0.3.0` is unchanged.

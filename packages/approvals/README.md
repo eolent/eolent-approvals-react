@@ -47,7 +47,8 @@ The module does not render a page of its own. An Eolent application's web projec
 - `ApprovalsSortableProperties` (type): The properties each list can be sorted by (`x-eolent-sortable`).
 - `ApprovalsOperations` (type): The operations of the OpenAPI description.
 - `ApprovalsPaths` (type): The paths of the OpenAPI description.
-- `ApprovalsClientProvider` (function): Gives the screens of the module the client of the backend.
+- `ApprovalsClientProvider` (function): Gives the screens of the module the client of the backend, and optionally `personName` (reads a person's display name by id; without it people are shown by a short id) and `currentUserId` (the signed-in person, who sees Withdraw on their own requests).
+- `PersonNameReader` (type): The function a host gives as `personName`: `(id, signal) => Promise<string>`; each id is read once.
 - `MissingClientError` (class): Thrown when a screen is used without its `ApprovalsClientProvider`.
 - `useClient` (function): The client of the nearest provider.
 - `ApprovalPanel` (function): The approvals of one record for a page of another module: the requests of the subject (`GET /api/v1/approvals/requests` filtered by `subject.module`, `subject.entityType` and `subject.entityId`, newest first), each with its state, steps (state, approvers, deadline), decisions with comments, and a Withdraw button (with a question first) for the requester while it is pending. Props: `subject`, `currentUserId` (shows Withdraw to the requester only; without it the backend refuses anyone else), `onChanged`, `level`. It has no submit button: starting a request is the owning module's job.
@@ -64,7 +65,7 @@ The module does not render a page of its own. An Eolent application's web projec
 - `MyApprovalsPage` (function): **My approvals**: the steps that wait for the signed-in person (`GET /api/v1/approvals/inbox`) with a Decide button per step. Route `/approvals`, no permission: deciding is not a permission, the inbox holds only the person's own steps.
 - `DecisionDialog` (function): The decision dialog of one inbox step (open while `item` is given): approve, or reject with a required comment (up to 2000 characters), `POST .../actions/decide` with the step index. The problem of a refusal (own request, agent, step changed, already decided, not pending) is shown by its title; `onChanged` runs after a decision and when the screen was out of date.
 - `SubjectTitle` (function): The title of the approved record, a link when the owning module gave one (see `safeHref`).
-- `PersonId` (function): A person as the API names them, by id only: the first eight characters with the whole id as the title.
+- `PersonId` (function): A person as the API names them, by id only: the name when the host gave a `personName` reader, otherwise the first eight characters, with the whole id as the title.
 - `safeHref` (function): A link of the owning module as a safe `href`: a path of the application or an `http(s)` address, else undefined.
 - `RequestResponse` (type): An approval request as the API shows it, with its steps and decisions.
 - `StepResponse` (type): One step of a request.

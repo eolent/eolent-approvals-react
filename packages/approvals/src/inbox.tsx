@@ -25,8 +25,8 @@ import {
   Text,
   Textarea,
 } from "@eolent/ui";
-import { useClient } from "./client.tsx";
-import { useDateTime, shortId } from "./format.ts";
+import { useClient, usePersonLabel } from "./client.tsx";
+import { shortId, useDateTime } from "./format.ts";
 import { staleCodes } from "./types.ts";
 import type { DecideBody, InboxItemResponse, Outcome } from "./types.ts";
 
@@ -50,12 +50,24 @@ export function SubjectTitle(props: {
   return href === undefined ? props.title : <Link href={href}>{props.title}</Link>;
 }
 
-/** A person as the API names them: an id only (the module has no directory of its own), shown short with the whole id as its title. */
+/**
+ * A person as the API names them: an id only (the module has no directory of its own). With a `personName` reader on the `ApprovalsClientProvider` the name is shown (the short id until it is read, and
+ * when it cannot be); without one the short id, in a monospace face, with the whole id as the title.
+ */
 export function PersonId(props: { readonly id: string }): ReactNode {
+  const label = usePersonLabel(props.id);
+  const named = label !== shortId(props.id);
   return (
-    <Text as="span" mono title={props.id}>
-      {shortId(props.id)}
+    <Text as="span" mono={!named} title={props.id}>
+      {label}
     </Text>
+  );
+}
+
+function OnBehalfBadge(props: { readonly id: string }): ReactNode {
+  const t = useT();
+  return (
+    <Badge variant="secondary">{t("approvals.inbox.onBehalfOf", { person: usePersonLabel(props.id) })}</Badge>
   );
 }
 
@@ -108,11 +120,7 @@ export function MyApprovalsPage(): ReactNode {
                     <TableCell>
                       <Inline gap="sm" wrap>
                         {item.stepName}
-                        {item.onBehalfOf === null ? null : (
-                          <Badge variant="secondary">
-                            {t("approvals.inbox.onBehalfOf", { person: shortId(item.onBehalfOf) })}
-                          </Badge>
-                        )}
+                        {item.onBehalfOf === null ? null : <OnBehalfBadge id={item.onBehalfOf} />}
                       </Inline>
                     </TableCell>
                     <TableCell nowrap>

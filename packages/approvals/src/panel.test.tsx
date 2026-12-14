@@ -132,6 +132,35 @@ describe("the approval panel", () => {
     expect(screen.queryByRole("button", { name: "Withdraw" })).toBeNull();
   });
 
+  it("takes the signed-in person from the provider when the panel is not given one", async () => {
+    const fake = fakeClient({
+      "GET /api/v1/approvals/requests": () => ({ items: [request()], nextCursor: null }),
+    });
+    render(
+      <Wrapper client={fake.client} currentUserId={approver}>
+        <ApprovalPanel subject={subject} />
+      </Wrapper>,
+    );
+    await screen.findByRole("heading", { name: /purchasing-order/ });
+    expect(screen.queryByRole("button", { name: "Withdraw" })).toBeNull();
+  });
+
+  it("shows the names a personName reader gives, reading each person once", async () => {
+    const names: Record<string, string> = { [requester]: "Rita Requester", [approver]: "Adam Approver" };
+    const read = vi.fn((id: string) => Promise.resolve(names[id] ?? "?"));
+    const fake = fakeClient({
+      "GET /api/v1/approvals/requests": () => ({ items: [request()], nextCursor: null }),
+    });
+    render(
+      <Wrapper client={fake.client} personName={read}>
+        <ApprovalPanel subject={subject} />
+      </Wrapper>,
+    );
+    expect(await screen.findByText("Rita Requester")).toBeTruthy();
+    expect((await screen.findAllByText("Adam Approver")).length).toBeGreaterThan(1);
+    expect(read.mock.calls.filter(([id]) => id === approver)).toHaveLength(1);
+  });
+
   it("withdraws after the question, reads the list again and tells the page", async () => {
     const onChanged = vi.fn();
     let withdrawn = false;

@@ -1,8 +1,19 @@
-import { createContext, use } from "react";
+import { createContext, use, useCallback, useMemo } from "react";
 import type { ReactNode } from "react";
+import { useNamesById } from "@eolent/shell/data";
 import type { ApprovalsClient } from "./api.ts";
+import { shortId } from "./format.ts";
 
-const ClientContext = createContext<ApprovalsClient | undefined>(undefined);
+/** Reads the display name of a person by id (a directory of the host: the identity module's users, a company directory). The Approvals API names people by id only. */
+export type PersonNameReader = (id: string, signal: AbortSignal) => Promise<string>;
+
+interface Wiring {
+  readonly client: ApprovalsClient;
+  readonly personName: PersonNameReader | undefined;
+  readonly currentUserId: string | undefined;
+}
+
+const ClientContext = createContext<Wiring | undefined>(undefined);
 
 /** Thrown when a screen of the module is used without its client: a wiring mistake, never "no data". */
 export class MissingClientError extends Error {
@@ -12,19 +23,63 @@ export class MissingClientError extends Error {
   }
 }
 
-/** Gives the screens of the module the client of the backend (`createApprovalsClient`). */
+/**
+ * Gives the screens of the module the client of the backend (`createApprovalsClient`), and optionally what only the host knows:
+ * `personName` reads the display name of a person by id (without it people are shown by a short id), and `currentUserId` is the id of the signed-in person in the Approvals module's terms
+ * (the `requestedBy` of their requests), which decides who sees Withdraw. `personName` should be stable (made once, outside render); each id is read once for the whole provider.
+ */
 export function ApprovalsClientProvider(props: {
   readonly client: ApprovalsClient;
+  readonly personName?: PersonNameReader | undefined;
+  readonly currentUserId?: string | undefined;
   readonly children?: ReactNode;
 }): ReactNode {
-  return <ClientContext value={props.client}>{props.children}</ClientContext>;
+  const { client, personName, currentUserId } = props;
+  const value = useMemo<Wiring>(() => {
+    // One read per id for every screen, not one per place the id appears.
+    const known = new Map<string, Promise<string>>();
+    const cached: PersonNameReader | undefined =
+      personName === undefined
+        ? undefined
+        : (id, signal) => {
+            let pending = known.get(id);
+            if (pending === undefined) {
+              pending = personName(id, signal);
+              known.set(id, pending);
+              pending.catch(() => known.delete(id));
+            }
+            return pending;
+          };
+    return { client, personName: cached, currentUserId };
+  }, [client, personName, currentUserId]);
+  return <ClientContext value={value}>{props.children}</ClientContext>;
+}
+
+function useWiring(): Wiring {
+  const wiring = use(ClientContext);
+  if (wiring === undefined) {
+    throw new MissingClientError();
+  }
+  return wiring;
 }
 
 /** The client of the nearest provider. */
 export function useClient(): ApprovalsClient {
-  const client = use(ClientContext);
-  if (client === undefined) {
-    throw new MissingClientError();
-  }
-  return client;
+  return useWiring().client;
+}
+
+/** The id of the signed-in person the host gave the provider, if any. */
+export function useCurrentUserId(): string | undefined {
+  return useWiring().currentUserId;
+}
+
+/** The text that stands for a person: their name when the host gave a `personName` reader and it answered, the short id otherwise. */
+export function usePersonLabel(id: string): string {
+  const { personName } = useWiring();
+  const read = useCallback<PersonNameReader>(
+    (who, signal) => (personName === undefined ? Promise.resolve(shortId(who)) : personName(who, signal)),
+    [personName],
+  );
+  const name = useNamesById([id], read);
+  return personName === undefined ? shortId(id) : name(id);
 }
