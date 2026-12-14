@@ -315,10 +315,11 @@ function WithdrawDialog(props: {
         }
         void change
           .run(
-            () =>
+            (idempotencyKey) =>
               client
                 .post("/api/v1/approvals/requests/{requestId}/actions/withdraw", {
                   path: { requestId: request.id },
+                  headers: { "Idempotency-Key": idempotencyKey },
                 })
                 // A withdrawal answers `204`, which the client returns as `undefined`; `true` tells it from a failure, which `run` also answers with `undefined`.
                 .then(() => true as const),

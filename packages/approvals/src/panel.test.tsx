@@ -205,9 +205,13 @@ describe("the approval panel", () => {
     await waitFor(() => {
       expect(onChanged).toHaveBeenCalledTimes(1);
     });
-    expect(calls.find((call) => call.method === "POST")?.options).toMatchObject({
+    const post = calls.find((call) => call.method === "POST");
+    expect(post?.options).toMatchObject({
       path: { requestId: "11111111-1111-4111-8111-111111111111" },
     });
+    expect((post?.options?.headers as Record<string, string> | undefined)?.["Idempotency-Key"]).toMatch(
+      /^[0-9a-f-]{36}$/,
+    );
     expect(await screen.findByText("Withdrawn")).toBeTruthy();
     expect(screen.queryByRole("button", { name: "Withdraw" })).toBeNull();
   });
