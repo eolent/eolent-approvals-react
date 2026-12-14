@@ -1,7 +1,7 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { ReactNode } from "react";
 import { ProblemAlert, useT } from "@eolent/shell";
-import { useChange, useResource } from "@eolent/shell/data";
+import { newIdempotencyKey, useChange, useResource } from "@eolent/shell/data";
 import {
   Badge,
   Button,
@@ -207,6 +207,16 @@ function DecisionForm(props: {
     }
   }, [code, onChanged]);
 
+  const attempt = useRef<{ readonly fingerprint: string; readonly key: string } | undefined>(undefined);
+  // The same key for every retry of the same decision, a new one when the decision changes (Approve, then Reject): the key with another body would be refused.
+  const keyFor = (body: DecideBody): string => {
+    const fingerprint = JSON.stringify(body);
+    if (attempt.current?.fingerprint !== fingerprint) {
+      attempt.current = { fingerprint, key: newIdempotencyKey() };
+    }
+    return attempt.current.key;
+  };
+
   const decide = (outcome: Outcome): void => {
     const text = comment.trim();
     if (outcome === "reject" && text === "") {
@@ -221,6 +231,7 @@ function DecisionForm(props: {
           client.post("/api/v1/approvals/requests/{requestId}/actions/decide", {
             path: { requestId: item.requestId },
             body,
+            headers: { "Idempotency-Key": keyFor(body) },
           }),
         { success: t(outcome === "approve" ? "approvals.decision.approved" : "approvals.decision.rejected") },
       )

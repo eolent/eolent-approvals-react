@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Changed
+
+- Approve, Reject and Withdraw send an `Idempotency-Key` (the backend takes it on decide and withdraw), so a double click or a retry after a lost answer is one decision, not a `409`. The same key is kept for retries of the same decision and renewed when the decision changes. The golden OpenAPI copy and the generated types are refreshed from eolent-approvals-dotnet.
+
 ### Added
 
 - `ApprovalsClientProvider` takes two optional values only the host knows: `personName`, a reader of a person's display name by id (people are shown by name in the panel, My approvals and the delegations, each id read once; without it the short id as before), and `currentUserId`, the signed-in person (so Withdraw is set once, not on every `ApprovalPanel`; the panel's own prop still wins). New type `PersonNameReader`.

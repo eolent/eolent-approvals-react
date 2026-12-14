@@ -93,6 +93,10 @@ describe("My approvals", () => {
       path: { requestId: "11111111-1111-4111-8111-111111111111" },
       body: { step: 1, outcome: "approve", comment: null },
     });
+    // The decision carries an idempotency key, so a repeat of the click is one decision.
+    expect((post?.options?.headers as Record<string, string> | undefined)?.["Idempotency-Key"]).toMatch(
+      /^[0-9a-f-]{36}$/,
+    );
     // The list is read again after the decision.
     await waitFor(() => {
       expect(calls.filter((call) => call.method === "GET")).toHaveLength(2);
