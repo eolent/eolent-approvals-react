@@ -54,6 +54,7 @@ CI runs the same on every pull request (`check`, `packages`, `licences`, and `DC
 7. Sign off every commit (`git commit -s`); the DCO check rejects unsigned commits.
 8. Never commit secrets, credentials, tokens or personal data. Sample data uses invented names and the domains `example.com`, `*.example` and `*.test`.
 9. This repository is built to be public (private until the release): no customer, employer, internal project or private repository is named, and no path of a machine.
+10. Before you build a new feature, check the hub's [list of planned commercial add-ons](https://github.com/eolent/eolent/blob/main/docs/free-and-commercial.md#planned-commercial-add-ons). A feature on it is not added to the open-source repositories; tell the person you work for instead (hub [ADR 0028](https://github.com/eolent/eolent/blob/main/docs/adr/0028-commercial-features-and-contributions.md)).
 
 ## Standards
 
