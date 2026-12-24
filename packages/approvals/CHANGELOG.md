@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+## 0.2.0-alpha.15
+
+**Upgrade from `0.2.0-alpha.13`:** raise `@eolent/approvals` and the kit (`@eolent/api-client`, `core`, `shell`, `ui`) to `0.2.0-alpha.15`, together with the .NET module `Eolent.Approvals` `0.2.0-alpha.15` (hub ADR 0024). The peer range `>=0.2.0-alpha.6 <0.3.0` is unchanged. Built on the kit `0.2.0-alpha.15`.
+
+### Changed
+
+- The golden OpenAPI copy and the generated types are refreshed from eolent-approvals-dotnet: each declared error response has its own description instead of the summary of the operation. No change of behaviour.
+
 ## 0.2.0-alpha.13
 
 **Upgrade from `0.2.0-alpha.9`:** raise `@eolent/approvals` and the kit (`@eolent/api-client`, `core`, `shell`, `ui`) to `0.2.0-alpha.13`, together with the .NET module `Eolent.Approvals` `0.2.0-alpha.13` (hub ADR 0024). The peer range `>=0.2.0-alpha.6 <0.3.0` is unchanged. Built on the kit `0.2.0-alpha.13`; the copy of the golden OpenAPI description equals that of the .NET release (it already held the Idempotency-Key changes below).
