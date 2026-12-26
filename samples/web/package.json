@@ -10,11 +10,11 @@
     "typecheck": "tsc --noEmit -p tsconfig.json"
   },
   "dependencies": {
-    "@eolent/api-client": "0.2.0-alpha.15",
+    "@eolent/api-client": "0.2.0-alpha.16",
     "@eolent/approvals": "workspace:*",
-    "@eolent/core": "0.2.0-alpha.15",
-    "@eolent/shell": "0.2.0-alpha.15",
-    "@eolent/ui": "0.2.0-alpha.15",
+    "@eolent/core": "0.2.0-alpha.16",
+    "@eolent/shell": "0.2.0-alpha.16",
+    "@eolent/ui": "0.2.0-alpha.16",
     "react": "19.3.1",
     "react-dom": "19.3.1"
   },

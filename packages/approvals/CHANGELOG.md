@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+## 0.2.0-alpha.16
+
+**Upgrade from `0.2.0-alpha.15`:** raise `@eolent/approvals` and the kit (`@eolent/api-client`, `core`, `shell`, `ui`) to `0.2.0-alpha.16`, together with the .NET module `Eolent.Approvals` `0.2.0-alpha.16` (hub ADR 0024). The peer range `>=0.2.0-alpha.6 <0.3.0` is unchanged. Built on the kit `0.2.0-alpha.16`.
+
+### Changed
+
+- No change of the module itself: the version was raised with the others (kit `0.2.0-alpha.16`, and `Eolent.Approvals` for .NET). The golden OpenAPI copy equals that of the .NET release and is unchanged.
+
 ## 0.2.0-alpha.15
 
 **Upgrade from `0.2.0-alpha.13`:** raise `@eolent/approvals` and the kit (`@eolent/api-client`, `core`, `shell`, `ui`) to `0.2.0-alpha.15`, together with the .NET module `Eolent.Approvals` `0.2.0-alpha.15` (hub ADR 0024). The peer range `>=0.2.0-alpha.6 <0.3.0` is unchanged. Built on the kit `0.2.0-alpha.15`.
