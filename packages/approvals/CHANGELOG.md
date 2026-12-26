@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+## 0.2.0-alpha.17
+
+**Upgrade from `0.2.0-alpha.15`:** raise `@eolent/approvals` and the kit (`@eolent/api-client`, `core`, `shell`, `ui`) to `0.2.0-alpha.17`, together with the .NET module `Eolent.Approvals` `0.2.0-alpha.17` (hub ADR 0024). The peer range `>=0.2.0-alpha.6 <0.3.0` is unchanged. Built on the kit `0.2.0-alpha.17`.
+
+### Changed
+
+- Raised to the kit `0.2.0-alpha.17`. No change in the screens or in the API they call.
+
 ## 0.2.0-alpha.15
 
 **Upgrade from `0.2.0-alpha.13`:** raise `@eolent/approvals` and the kit (`@eolent/api-client`, `core`, `shell`, `ui`) to `0.2.0-alpha.15`, together with the .NET module `Eolent.Approvals` `0.2.0-alpha.15` (hub ADR 0024). The peer range `>=0.2.0-alpha.6 <0.3.0` is unchanged. Built on the kit `0.2.0-alpha.15`.
