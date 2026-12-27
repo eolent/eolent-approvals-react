@@ -23,7 +23,7 @@ const approvalsClient = createApprovalsClient({
   getToken: () => session.getToken(),
 }); // the options of createClient of @eolent/api-client
 registry.register(approvalsModule());
-catalog.register("approvals", approvalsMessages);
+catalog.register("approvals", { ...approvalsLanguages, approvalsMessages, ...approvalsLanguages });
 // <ApprovalsClientProvider client={approvalsClient}> around the shell
 ```
 
@@ -33,7 +33,7 @@ The module does not render a page of its own. An Eolent application's web projec
 
 1. **The backend has the module.** The application's host references `Eolent.Approvals` and adds the module, so the API serves its operations and its permissions exist.
 2. **Install the package** in the web project: `npm install @eolent/approvals` (the kit is already there).
-3. **Register it** in `src/modules/index.ts`: `registry.register(approvalsModule())` and `catalog.register("approvals", approvalsMessages)`.
+3. **Register it** in `src/modules/index.ts`: `registry.register(approvalsModule())` and `catalog.register("approvals", { ...approvalsMessages, ...approvalsLanguages })`.
 4. **Give it its client** in `src/App.tsx`: wrap the `<Shell>` in `<ApprovalsClientProvider client={createApprovalsClient(options)}>`, with the same options (`baseUrl`, `getToken`) as the application's own client.
 
 ## API
@@ -72,6 +72,7 @@ The module does not render a page of its own. An Eolent application's web projec
 - `DecisionResponse` (type): One decision of a request.
 - `SubjectResponse` (type): The record being approved: module, entity type, id, title and link.
 - `InboxItemResponse` (type): A step that waits for the signed-in person.
+- `approvalsLanguages` (value): The other languages of the Approvals screens, one lazy file each (German, Spanish, French, Italian, Brazilian Portuguese, Polish, Dutch, Slovak, Japanese, Simplified Chinese; machine drafts, unreviewed): register with `catalog.register("approvals", { ...approvalsMessages, ...approvalsLanguages })` and the catalog loads a language when the person chooses it. Needs `@eolent/shell` 0.2.0-alpha.16 or later.
 - `approvalsMessages` (value): The texts of the screens, English and Czech; every key starts with `approvals.`.
 - `approvalsModule` (function): The frontend module for the registry of the shell: routes, menu entries and permissions.
 

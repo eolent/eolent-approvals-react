@@ -18,5 +18,5 @@ The module does not render a page of its own. An Eolent application's web projec
 
 1. **The backend has the module.** The application's host references `Eolent.Approvals` and adds the module, so the API serves its operations and its permissions exist.
 2. **Install the package** in the web project: `npm install @eolent/approvals` (the kit is already there).
-3. **Register it** in `src/modules/index.ts`: `registry.register(approvalsModule())` and `catalog.register("approvals", approvalsMessages)`.
+3. **Register it** in `src/modules/index.ts`: `registry.register(approvalsModule())` and `catalog.register("approvals", { ...approvalsMessages, ...approvalsLanguages })`.
 4. **Give it its client** in `src/App.tsx`: wrap the `<Shell>` in `<ApprovalsClientProvider client={createApprovalsClient(options)}>`, with the same options (`baseUrl`, `getToken`) as the application's own client.

@@ -1,3 +1,5 @@
+import type { ModuleMessages } from "@eolent/shell/data";
+
 /** The texts of the Approvals screens, by culture; every key starts with `approvals.` (register them with `createMessageCatalog().register("approvals", approvalsMessages)`). */
 export const approvalsMessages: Readonly<Record<string, Readonly<Record<string, string>>>> = {
   en: {
@@ -212,4 +214,18 @@ export const approvalsMessages: Readonly<Record<string, Readonly<Record<string, 
     "approvals.flows.skipCondition": "Lze přeskočit",
     "approvals.flows.escalation": "Eskaluje",
   },
+};
+
+/** The other languages of the Approvals screens, one lazy file each (`messages.de.ts`, ...; German, Spanish, French, Italian, Brazilian Portuguese, Polish, Dutch, Slovak, Japanese, Simplified Chinese; machine drafts, unreviewed). Register them with the English and Czech texts: `catalog.register("approvals", { ...approvalsMessages, ...approvalsLanguages })`; the catalog loads a language when the person chooses it. */
+export const approvalsLanguages: Readonly<Record<string, ModuleMessages>> = {
+  de: () => import("./messages.de.ts"),
+  es: () => import("./messages.es.ts"),
+  fr: () => import("./messages.fr.ts"),
+  it: () => import("./messages.it.ts"),
+  "pt-BR": () => import("./messages.pt-BR.ts"),
+  pl: () => import("./messages.pl.ts"),
+  nl: () => import("./messages.nl.ts"),
+  sk: () => import("./messages.sk.ts"),
+  ja: () => import("./messages.ja.ts"),
+  "zh-Hans": () => import("./messages.zh-Hans.ts"),
 };
