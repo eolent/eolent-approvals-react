@@ -23,7 +23,7 @@ const approvalsClient = createApprovalsClient({
   getToken: () => session.getToken(),
 }); // the options of createClient of @eolent/api-client
 registry.register(approvalsModule());
-catalog.register("approvals", { ...approvalsLanguages, approvalsMessages, ...approvalsLanguages });
+catalog.register("approvals", { ...approvalsMessages, ...approvalsLanguages });
 // <ApprovalsClientProvider client={approvalsClient}> around the shell
 ```
 

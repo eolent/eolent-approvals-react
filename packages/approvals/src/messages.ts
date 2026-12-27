@@ -1,6 +1,6 @@
 import type { ModuleMessages } from "@eolent/shell/data";
 
-/** The texts of the Approvals screens, by culture; every key starts with `approvals.` (register them with `createMessageCatalog().register("approvals", approvalsMessages)`). */
+/** The texts of the Approvals screens, by culture; every key starts with `approvals.` (register them with `createMessageCatalog().register("approvals", { ...approvalsMessages, ...approvalsLanguages })`). */
 export const approvalsMessages: Readonly<Record<string, Readonly<Record<string, string>>>> = {
   en: {
     "approvals.menu.inbox": "My approvals",
