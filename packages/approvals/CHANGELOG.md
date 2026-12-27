@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+## 0.2.0-alpha.18
+
+**Upgrade from `0.2.0-alpha.17`:** raise `@eolent/approvals` and the kit (`@eolent/api-client`, `core`, `shell`, `ui`) to `0.2.0-alpha.18`, together with the .NET module `Eolent.Approvals` `0.2.0-alpha.18` (hub ADR 0024). The peer range of `@eolent/shell` is now `>=0.2.0-alpha.16 <0.3.0` (see Changed below). Built on the kit `0.2.0-alpha.18`.
+
 ### Added
 
 - The screens in German, Spanish, French, Italian, Brazilian Portuguese, Polish, Dutch, Slovak, Japanese and Simplified Chinese: lazy files exported as `approvalsLanguages`, machine drafts that are unreviewed. Register `{ ...approvalsMessages, ...approvalsLanguages }` and the catalog loads a language when the person chooses it.
