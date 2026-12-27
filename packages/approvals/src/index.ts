@@ -14,7 +14,7 @@ export { FlowsPage, readFlows } from "./flows.tsx";
 export { DecisionDialog, MyApprovalsPage, PersonId, SubjectTitle, safeHref } from "./inbox.tsx";
 export { ApprovalPanel } from "./panel.tsx";
 export type { ApprovalSubject } from "./panel.tsx";
-export { approvalsMessages } from "./messages.ts";
+export { approvalsLanguages, approvalsMessages } from "./messages.ts";
 export { approvalsModule } from "./module.ts";
 export type {
   DecisionResponse,
