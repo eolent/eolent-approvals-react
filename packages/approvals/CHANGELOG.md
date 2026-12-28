@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+## 0.2.0-alpha.19
+
+**Upgrade from `0.2.0-alpha.18`:** raise `@eolent/approvals` and the kit (`@eolent/api-client`, `core`, `shell`, `ui`) to `0.2.0-alpha.19`, together with the .NET module `Eolent.Approvals` `0.2.0-alpha.19` (hub ADR 0024). The peer range of `@eolent/shell` is unchanged (`>=0.2.0-alpha.16 <0.3.0`). Built on the kit `0.2.0-alpha.19`.
+
+- Released with every kernel release at the kernel's version (hub ADR 0024); the package itself did not change.
+
 ## 0.2.0-alpha.18
 
 **Upgrade from `0.2.0-alpha.17`:** raise `@eolent/approvals` and the kit (`@eolent/api-client`, `core`, `shell`, `ui`) to `0.2.0-alpha.18`, together with the .NET module `Eolent.Approvals` `0.2.0-alpha.18` (hub ADR 0024). The peer range of `@eolent/shell` is now `>=0.2.0-alpha.16 <0.3.0` (see Changed below). Built on the kit `0.2.0-alpha.18`.
